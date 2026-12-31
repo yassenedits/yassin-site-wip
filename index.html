@@ -6,16 +6,8 @@
 <meta name="theme-color" content="#08080a">
 <title>ياسين حسن — مونتير فيديو</title>
 <meta name="description" content="ياسين حسن، مونتير فيديو. مونتاج، ريلز، وكولور جريدينج.">
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* =====================================================================
-   Yassin — portfolio / step 1 : intro + hero
-   Arabic-first, RTL, mobile-first, no layout shift.
-   ===================================================================== */
-
-
 :root{
   --ink:#08080a;
   --paper:#f7f6f3;
@@ -41,7 +33,8 @@ body{
   font-weight:500;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow:hidden;              /* single-screen step: no scroll yet */
+  overflow-x:hidden;            /* the page scrolls now: sections below the stage */
+  overflow-y:auto;
 }
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
@@ -56,13 +49,15 @@ body{
 /* ------------------------------- stage ------------------------------ */
 .stage{
   position:relative;
+  z-index:2;
   height:100svh;
   min-height:100svh;
   overflow:hidden;
   display:grid;
-  grid-template-rows:auto 1fr;
+  grid-template-rows:1fr;
   grid-template-columns:minmax(0,1fr);
   padding:clamp(14px,2.1vw,30px) clamp(14px,2.4vw,34px);
+  padding-top:calc(clamp(14px,2.1vw,30px) + 58px);
   isolation:isolate;
 }
 
@@ -131,28 +126,42 @@ body{
 
 /* ------------------------------- topbar ----------------------------- */
 .topbar{
-  position:relative;
+  position:fixed;
+  inset:0 0 auto 0;
+  padding:clamp(14px,2.1vw,30px) clamp(14px,2.4vw,34px);
   display:flex;align-items:center;justify-content:center;
   min-height:44px;
-  z-index:4;
+  z-index:40;
+  transition:background .35s var(--ease),backdrop-filter .35s;
+}
+.topbar.is-stuck{
+  background:linear-gradient(180deg,rgba(8,8,10,.88),rgba(8,8,10,.42));
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 1px 0 rgba(255,255,255,.055);
 }
 .quick{
-  position:absolute;left:0;top:50%;translate:0 -50%;
+  position:absolute;left:clamp(14px,2.4vw,34px);top:50%;translate:0 -50%;
   display:flex;gap:8px;
 }
 .quick-pill{
   display:inline-flex;align-items:center;gap:7px;
   height:40px;padding:0 15px;border-radius:999px;
-  font-size:13px;font-weight:600;letter-spacing:0;
-  color:rgba(244,242,248,.82);text-decoration:none;
+  font-family:inherit;font-size:13px;font-weight:600;letter-spacing:0;
+  color:rgba(244,242,248,.82);text-decoration:none;cursor:pointer;
   background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
   border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 30px -22px rgba(0,0,0,.9);
   backdrop-filter:blur(16px) saturate(150%);
   -webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:color .2s,border-color .2s,transform .2s var(--ease);
 }
+.quick-pill:hover{color:#fff;border-color:rgba(255,255,255,.22)}
+.quick-pill:active{transform:scale(.97)}
+.quick-pill:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .quick-pill .ico{opacity:.72}
-.quick-pill.is-live{cursor:default;color:rgba(244,242,248,.7)}
+.quick-pill.is-live{color:rgba(244,242,248,.72)}
+.quick-pill.is-live[aria-expanded="true"]{color:#fff;border-color:rgba(126,242,176,.4)}
 .dot{
   width:6px;height:6px;border-radius:50%;background:#7ef2b0;
   box-shadow:0 0 0 3px rgba(126,242,176,.16),0 0 12px rgba(126,242,176,.7);
@@ -170,10 +179,12 @@ body{
 .nav-pill{
   display:inline-flex;align-items:center;gap:7px;
   height:34px;padding:0 13px;border-radius:999px;
-  font-size:13px;font-weight:600;text-decoration:none;
+  font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;
   color:rgba(244,242,248,.62);
   transition:color .2s,background .2s;
 }
+.nav-pill:hover{color:#fff}
+.nav-pill:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .nav-pill .ico{opacity:.8}
 .nav-pill.is-active{
   background:#eeebf7;color:#0a0a0d;
@@ -243,13 +254,17 @@ body{
   display:flex;align-items:center;justify-content:flex-start;gap:9px;
   direction:ltr;
   width:186px;height:46px;padding:0 16px;border-radius:14px;
-  font-size:12.5px;font-weight:600;color:rgba(244,242,248,.7);
+  font-family:inherit;font-size:12.5px;font-weight:600;color:rgba(244,242,248,.7);
+  cursor:pointer;
   background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
   border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 34px -26px #000;
   backdrop-filter:blur(16px) saturate(150%);
   -webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:color .22s,border-color .22s,transform .22s var(--ease);
 }
+.svc:hover{color:#fff;border-color:rgba(255,255,255,.2);transform:translateX(-4px)}
+.svc:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .svc .ico{opacity:.62}
 .svc span{direction:rtl}
 .svc.is-on{color:#0a0a0d;background:#ece9f6;border-color:transparent}
@@ -266,7 +281,17 @@ body{
 }
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 .cal-month{font-size:11.5px;font-weight:700;color:rgba(244,242,248,.88)}
-.cal-nav{display:flex;gap:6px;color:var(--dimmer)}
+.cal-nav{display:flex;gap:4px;color:var(--dimmer)}
+.cal-btn{
+  display:grid;place-items:center;
+  width:22px;height:22px;padding:0;border-radius:7px;
+  background:transparent;border:1px solid transparent;color:inherit;
+  cursor:pointer;transition:color .2s,background .2s,border-color .2s;
+}
+.cal-btn:hover{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+.cal-btn:active{transform:scale(.94)}
+.cal-btn:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.cal-days .is-other{color:rgba(244,242,248,.2)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
 .cal-dow span{
   font-size:8.5px;font-weight:600;color:rgba(244,242,248,.3);
@@ -377,6 +402,246 @@ body{
   .glow{animation:none}
 }
 
+/* =====================================================================
+   PAGE BELOW THE STAGE — first thin pass of أعمالي / عني / تواصل
+   ===================================================================== */
+html{scroll-behavior:smooth}
+
+/* one fixed grain field over the whole document, behind the content */
+.atmos-page{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.atmos-page .grain{position:absolute;inset:-12%}
+
+.pages{position:relative;z-index:2}
+/* a little air after the last section, never a long empty run */
+.pages::after{content:'';display:block;height:clamp(24px,6vh,56px)}
+.sec{
+  position:relative;
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(58px,9vh,104px) clamp(18px,4.6vw,40px);
+  scroll-margin-top:84px;
+}
+.sec + .sec{border-top:1px solid rgba(255,255,255,.055)}
+.sec-glow{
+  position:absolute;left:50%;top:-8%;translate:-50% 0;
+  width:min(760px,92%);height:340px;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(122,92,255,.16),transparent 72%);
+  filter:blur(38px);
+}
+.sec-kicker{
+  display:inline-block;margin-bottom:14px;
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--violet);opacity:.9;
+}
+.sec-title{
+  margin:0 0 12px;
+  font-family:'Aref Ruqaa',serif;font-weight:400;
+  font-size:clamp(26px,4.4vw,52px);
+  line-height:1.24;
+  color:#fff;
+}
+.sec-sub{
+  margin:0 0 30px;max-width:56ch;
+  font-size:clamp(13.5px,1.35vw,16px);line-height:1.85;
+  color:rgba(244,242,248,.6);
+}
+
+/* ------------------------------- works ------------------------------- */
+.works{
+  display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(232px,1fr));
+}
+.work{
+  display:block;text-decoration:none;color:inherit;
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;
+}
+.work:hover,.work:focus-visible{
+  transform:translateY(-3px);
+  border-color:rgba(189,169,255,.38);
+  box-shadow:0 26px 50px -34px rgba(122,92,255,.9);
+  outline:none;
+}
+.work-thumb{position:relative;display:block;aspect-ratio:16/10;background:#101015;overflow:hidden}
+.work-thumb img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  opacity:.9;transition:opacity .3s,transform .5s var(--ease);
+  filter:saturate(.95);
+}
+.work:hover .work-thumb img{opacity:1;transform:scale(1.04)}
+.work-play{
+  position:absolute;left:10px;bottom:10px;
+  display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(10,10,14,.62);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.work-play .ico{width:14px;height:14px;fill:#fff;stroke:none;margin-left:1px}
+.work-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 13px 13px}
+.work-meta b{font-size:13.5px;font-weight:700;color:rgba(244,242,248,.94)}
+.work-meta small{font-size:11px;font-weight:600;color:rgba(244,242,248,.42)}
+
+.craft-h{
+  margin:34px 0 12px;
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.05em;color:rgba(244,242,248,.5);
+}
+.craft{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+.craft-item{
+  padding:14px 15px;border-radius:14px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  transition:border-color .3s,background .3s;
+}
+.craft-item b{display:block;font-size:13.5px;font-weight:700;color:rgba(244,242,248,.9)}
+.craft-item p{
+  margin:7px 0 0;
+  font-size:12.5px;line-height:1.75;
+  color:rgba(244,242,248,.46);
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .45s var(--ease),opacity .35s,margin .35s;
+}
+.craft-item.is-open{border-color:rgba(189,169,255,.34);background:linear-gradient(180deg,rgba(160,140,255,.1),rgba(255,255,255,.02))}
+.craft-item.is-open b{color:#fff}
+.craft-item.is-open p{max-height:120px;opacity:1}
+
+/* ------------------------------- about ------------------------------- */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{
+  display:flex;flex-direction:column;gap:3px;
+  padding:13px 18px;border-radius:14px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018));
+}
+.facts b{font-family:'Aref Ruqaa',serif;font-weight:400;font-size:20px;color:#fff}
+.facts span{font-size:11.5px;font-weight:600;color:rgba(244,242,248,.45)}
+
+/* ------------------------------ links -------------------------------- */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.link{
+  display:inline-flex;align-items:center;gap:9px;
+  height:52px;padding:0 24px;border-radius:999px;
+  font-family:inherit;font-size:13.5px;font-weight:700;
+  text-decoration:none;cursor:pointer;
+  color:rgba(244,242,248,.86);
+  background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .22s var(--ease),background .22s,color .22s,border-color .22s;
+}
+.link:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.24);color:#fff}
+.link:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.link .ico{width:16px;height:16px;opacity:.8}
+.link.is-primary{
+  color:#0a0a0d;background:#eeebf7;border-color:transparent;
+  box-shadow:0 18px 36px -22px rgba(238,235,247,.7);
+}
+.link.is-primary .ico{opacity:1}
+.link.is-primary:hover{background:#fff;color:#000}
+.link-sm{height:44px;padding:0 18px;font-size:12.5px}
+.contact-note{margin:0;font-size:12px;line-height:1.8;color:rgba(244,242,248,.36)}
+.foot{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:44px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.05);
+  font-size:11.5px;font-weight:600;color:rgba(244,242,248,.3);
+}
+.foot-dot{width:3px;height:3px;border-radius:50%;background:rgba(244,242,248,.3)}
+
+/* --------------------------- availability ---------------------------- */
+.pop{
+  position:absolute;left:0;top:calc(100% + 9px);
+  width:250px;padding:13px 15px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(20,20,27,.97),rgba(12,12,17,.98));
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 26px 60px -28px #000,inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  animation:popIn .28s var(--ease) both;
+  z-index:5;
+}
+.pop[hidden]{display:none}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.pop b{display:block;font-size:12.5px;font-weight:700;color:#fff}
+.pop p{margin:6px 0 10px;font-size:11.5px;line-height:1.7;color:rgba(244,242,248,.55)}
+.pop-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;text-decoration:none;
+  color:#7ef2b0;
+}
+.pop-link:hover{color:#a8ffd0}
+
+/* ------------------------------ modal -------------------------------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgba(4,4,7,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-card{
+  position:relative;width:min(420px,100%);
+  padding:14px;border-radius:20px;
+  background:linear-gradient(180deg,#111117,#0a0a0e);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 50px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.08);
+  animation:cardIn .32s var(--ease) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 12px}
+.modal-head h3{margin:0;font-family:'Aref Ruqaa',serif;font-weight:400;font-size:19px;color:#fff}
+.modal-x{
+  display:grid;place-items:center;width:30px;height:30px;padding:0;
+  border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(244,242,248,.8);
+}
+.modal-x:hover{background:rgba(255,255,255,.12);color:#fff}
+.modal-x .ico{width:12px;height:12px}
+.modal-frame{
+  position:relative;aspect-ratio:9/16;max-height:min(62vh,520px);
+  margin:0 auto;border-radius:14px;overflow:hidden;background:#000;
+  border:1px solid rgba(255,255,255,.07);
+}
+.modal-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel-link{position:absolute;inset:0;display:block;text-decoration:none}
+.reel-link img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .3s,transform .5s var(--ease)}
+.reel-link:hover img{opacity:1;transform:scale(1.03)}
+.reel-play{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  display:grid;place-items:center;width:62px;height:62px;border-radius:50%;
+  background:rgba(140,110,255,.9);border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 40px -18px rgba(122,92,255,.95),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.reel-play .ico{width:22px;height:22px;fill:#fff;stroke:none;margin-left:2px}
+.reel-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:26px 14px 12px;text-align:center;
+  font-size:11.5px;font-weight:700;color:#fff;
+  background:linear-gradient(0deg,rgba(6,6,9,.92),transparent);
+}
+.modal-foot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* --------------------------- small screens --------------------------- */
+@media (max-width:640px){
+  .stage{padding-top:calc(clamp(14px,2.1vw,30px) + 50px)}
+  .sec{padding:52px 18px;scroll-margin-top:70px}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .work-meta{padding:9px 10px 11px;flex-direction:column;gap:2px;align-items:flex-start}
+  .work-meta b{font-size:12px}
+  .work-meta small{font-size:10px}
+  .facts li{flex:1 1 30%;padding:11px 13px}
+  .facts b{font-size:17px}
+  .link{height:48px;padding:0 18px;font-size:12.5px;flex:1 1 auto;justify-content:center}
+  .modal-card{width:100%}
+  .modal-frame{max-height:54vh}
+}
+@media (max-width:380px){
+  .works{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pop,.modal-bg,.modal-card{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -399,6 +664,44 @@ body{
 </svg>
 
 <!-- ============================ STAGE ============================ -->
+  <header class="topbar">
+    <div class="quick">
+      <a class="quick-pill" href="#contact" data-go="#contact">
+        <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
+        <span>تواصل معايا</span>
+      </a>
+      <button class="quick-pill is-live" type="button" id="avail-btn"
+              aria-expanded="false" aria-controls="avail-pop">
+        <i class="dot" aria-hidden="true"></i>
+        <span>متاح للشغل</span>
+      </button>
+      <div class="pop" id="avail-pop" role="dialog" aria-labelledby="avail-t" hidden>
+        <b id="avail-t">متاح لمشروع جديد</b>
+        <p>بستلم الريل والإعلان والفيديو الطويل. ابعتلي التفاصيل وأنا برد عليك في نفس اليوم.</p>
+        <a class="pop-link" href="https://wa.me/201206062419" target="_blank" rel="noopener">
+          كلمني واتساب
+          <svg class="ico ico-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="التنقل">
+      <a class="nav-pill is-active" href="#stage" data-go="#stage" data-sect="stage" aria-current="page">
+        <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">الرئيسية</span>
+      </a>
+      <a class="nav-pill" href="#works" data-go="#works" data-sect="works">
+        <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="nav-label">أعمالي</span>
+      </a>
+      <a class="nav-pill" href="#about" data-go="#about" data-sect="about">
+        <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="nav-label">عني</span>
+      </a>
+      <a class="nav-pill" href="#contact" data-go="#contact" data-sect="contact">
+        <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="nav-label">تواصل</span>
+      </a>
+    </nav>
+    <div class="brand" id="brand" aria-hidden="true"></div>
+  </header>
+
 <div class="stage" id="stage">
 
   <div class="atmos" aria-hidden="true">
@@ -411,34 +714,6 @@ body{
     <div class="vignette"></div>
   </div>
 
-  <header class="topbar">
-    <div class="quick">
-      <a class="quick-pill" href="#contact">
-        <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>
-        <span>تواصل معايا</span>
-      </a>
-      <span class="quick-pill is-live">
-        <i class="dot" aria-hidden="true"></i>
-        <span>متاح للشغل</span>
-      </span>
-    </div>
-
-    <nav class="nav" aria-label="التنقل">
-      <a class="nav-pill is-active" href="#" aria-current="page">
-        <svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">الرئيسية</span>
-      </a>
-      <a class="nav-pill" href="#works">
-        <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span class="nav-label">أعمالي</span>
-      </a>
-      <a class="nav-pill" href="#about">
-        <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="nav-label">عني</span>
-      </a>
-      <a class="nav-pill" href="#contact">
-        <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="nav-label">تواصل</span>
-      </a>
-    </nav>
-    <div class="brand" id="brand" aria-hidden="true"></div>
-  </header>
 
   <main class="hero">
     <h1 class="poster" aria-label="خلّي المشاهد يوصل للآخر">
@@ -458,10 +733,10 @@ body{
   <!-- floating widget: service stack, bleeding off the right edge -->
   <aside class="services" aria-label="الخدمات">
     <div class="svc-float">
-      <div class="svc is-on"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><span>مونتاج</span></div>
-      <div class="svc"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>ريلز</span></div>
-      <div class="svc"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg><span>كولور</span></div>
-      <div class="svc"><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg><span>قص ومكس</span></div>
+      <button class="svc is-on" type="button" data-craft="edit" aria-controls="craft-edit"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><span>مونتاج</span></button>
+      <button class="svc" type="button" data-craft="reels" aria-controls="craft-reels"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>ريلز</span></button>
+      <button class="svc" type="button" data-craft="color" aria-controls="craft-color"><svg class="ico" aria-hidden="true"><use href="#i-droplet"/></svg><span>كولور</span></button>
+      <button class="svc" type="button" data-craft="mix" aria-controls="craft-mix"><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg><span>قص ومكس</span></button>
     </div>
   </aside>
 
@@ -471,9 +746,13 @@ body{
       <div class="cal glass">
         <div class="cal-head">
           <span class="cal-month" id="cal-month">ديسمبر 2026</span>
-          <span class="cal-nav" aria-hidden="true">
-            <svg class="ico ico-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
-            <svg class="ico ico-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+          <span class="cal-nav">
+            <button class="cal-btn" type="button" id="cal-prev" aria-label="الشهر اللي فات">
+              <svg class="ico ico-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <button class="cal-btn" type="button" id="cal-next" aria-label="الشهر اللي جاي">
+              <svg class="ico ico-xs" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+            </button>
           </span>
         </div>
         <div class="cal-grid cal-dow" id="cal-dow"></div>
@@ -482,11 +761,158 @@ body{
     </div>
   </aside>
 
-  <button class="reel" type="button" aria-label="شوف الريل">
+  <button class="reel" type="button" id="reel-btn" aria-label="شوف الريل" aria-haspopup="dialog" aria-controls="reel-modal">
     <span class="reel-ring" aria-hidden="true"></span>
     <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>
   </button>
 
+</div><!-- /stage -->
+
+<!-- ============================ PAGES ============================
+     First thin pass: أعمالي، عني، تواصل.
+     Every card and button below carries a real link or a real action.  -->
+<div class="pages">
+
+  <!-- ----------------------------- أعمالي ----------------------------- -->
+  <section class="sec" id="works" aria-labelledby="works-h">
+    <div class="sec-glow" aria-hidden="true"></div>
+    <span class="sec-kicker">٠١ — أعمالي</span>
+    <h2 class="sec-title" id="works-h">شغل اتعمل، والناس كملته للآخر</h2>
+    <p class="sec-sub">نماذج من الشغل: ريلز وإعلانات وفيديو طويل. اضغط على أي واحد يفتح على يوتيوب.</p>
+
+    <div class="works">
+      <a class="work" href="https://www.youtube.com/shorts/i3WgDicqPhc" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/i3WgDicqPhc/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>ريل محتوى</b><small>مونتاج وإيقاع</small></span>
+      </a>
+      <a class="work" href="https://www.youtube.com/shorts/d_hFMCzkCgU" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/d_hFMCzkCgU/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>ريل محتوى ٢</b><small>قص ومكس</small></span>
+      </a>
+      <a class="work" href="https://www.youtube.com/shorts/vzWoRoEZXuE" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/vzWoRoEZXuE/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>موشن</b><small>تايتلات وانتقالات</small></span>
+      </a>
+      <a class="work" href="https://www.youtube.com/shorts/S13MHl7_V7M" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/S13MHl7_V7M/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>عيادة أسنان</b><small>فيديو طبي</small></span>
+      </a>
+      <a class="work" href="https://www.youtube.com/shorts/AOaX-iX8QdI" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/AOaX-iX8QdI/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>صيدلية</b><small>فيديو طبي</small></span>
+      </a>
+      <a class="work" href="https://www.youtube.com/shorts/9HMmO7ofTt0" target="_blank" rel="noopener">
+        <span class="work-thumb">
+          <img src="https://i.ytimg.com/vi/9HMmO7ofTt0/oar2.jpg" alt="" loading="lazy" width="480" height="360">
+          <i class="work-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></i>
+        </span>
+        <span class="work-meta"><b>AI</b><small>مونتاج</small></span>
+      </a>
+    </div>
+
+    <h3 class="craft-h" id="craft">اللي بعمله</h3>
+    <div class="craft">
+      <div class="craft-item is-open" id="craft-edit" data-craft="edit">
+        <b>مونتاج</b>
+        <p>من أول القص لآخر ميكس: إيقاع، انتقالات، صوت متظبط، وفيديو بيتمسك لآخره.</p>
+      </div>
+      <div class="craft-item" id="craft-reels" data-craft="reels">
+        <b>ريلز</b>
+        <p>ريل رأسي، أول ٣ ثواني هي اللي بتبيع، والباقي بيخلّي الناس تكمل.</p>
+      </div>
+      <div class="craft-item" id="craft-color" data-craft="color">
+        <b>كولور</b>
+        <p>تصحيح وتدرّج لون، لحد ما الصورة يبقى لها مزاج واحد.</p>
+      </div>
+      <div class="craft-item" id="craft-mix" data-craft="mix">
+        <b>قص ومكس</b>
+        <p>سينك على الموسيقى، تنضيف الصوت، ومزج التراكّات على بعض.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------ عني ------------------------------ -->
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="sec-glow" aria-hidden="true"></div>
+    <span class="sec-kicker">٠٢ — عني</span>
+    <h2 class="sec-title" id="about-h">أنا ياسين حسن، مونتير فيديو من إسكندرية</h2>
+    <p class="sec-sub">بقص ريلز وإعلانات وفيديو طويل، وبشتغل أكتر مع عيادات ومراكز طبية ومطاعم. اللي بيهمّني إن المشاهد يفضل لحد آخر ثانية، والعميل يستلم الشغل في معاده.</p>
+    <ul class="facts">
+      <li><b>سنتين</b><span>في المونتاج</span></li>
+      <li><b>١٣</b><span>فيديو في البورتفوليو</span></li>
+      <li><b>إسكندرية</b><span>وشغل عن بعد</span></li>
+    </ul>
+    <a class="link link-sm" href="https://yassenedits.github.io/" target="_blank" rel="noopener">
+      البورتفوليو القديم
+      <svg class="ico ico-xs" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </section>
+
+  <!-- ----------------------------- تواصل ----------------------------- -->
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="sec-glow" aria-hidden="true"></div>
+    <span class="sec-kicker">٠٣ — تواصل</span>
+    <h2 class="sec-title" id="contact-h">عندك فيديو محتاج يتقص؟ ابعتلي</h2>
+    <p class="sec-sub">ابعت عدد الفيديوهات والموعد، وأنا برد عليك بقيمة في نفس اليوم. الواتساب أسرع حاجة.</p>
+    <div class="links">
+      <a class="link is-primary" href="https://wa.me/201206062419" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg> واتساب
+      </a>
+      <a class="link" href="mailto:yassenhossen776@gmail.com">
+        <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg> إيميل
+      </a>
+      <a class="link" href="https://instagram.com/yacenve" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg> إنستجرام
+      </a>
+    </div>
+    <p class="contact-note">شغلي من ١٢ الضهر لـ٧ بالليل، فلو بعتلي بره الوقت ده هرد عليك أول ما أفضى.</p>
+    <footer class="foot">
+      <span>ياسين حسن · مونتير فيديو</span>
+      <span class="foot-dot" aria-hidden="true"></span>
+      <span>٢٠٢٦</span>
+    </footer>
+  </section>
+</div>
+
+<!-- ============================ REEL MODAL ============================ -->
+<div class="modal" id="reel-modal" hidden>
+  <div class="modal-bg" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reel-t">
+    <div class="modal-head">
+      <h3 id="reel-t">شوف الريل</h3>
+      <button class="modal-x" type="button" data-close="1" aria-label="اقفل">
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-frame" id="reel-frame">
+      <a class="reel-link" href="https://www.youtube.com/shorts/i3WgDicqPhc" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/i3WgDicqPhc/oar2.jpg" alt="ريل من شغل ياسين" width="540" height="960">
+        <span class="reel-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>
+        <span class="reel-cap">افتحه على يوتيوب</span>
+      </a>
+    </div>
+    <div class="modal-foot">
+      <a class="link is-primary link-sm" href="https://wa.me/201206062419" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg> كلمني واتساب
+      </a>
+      <button class="link link-sm" type="button" data-close="1" data-go="#works">كل الأعمال</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============================ INTRO ============================
@@ -547,19 +973,22 @@ body{
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------------------------- calendar ---------------------------- */
+  /* ---------------------------- calendar ----------------------------
+     Renders the real current month, and the two arrows walk it
+     forward and back. Dots only mark dates in the real month.        */
   const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو',
                      'يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const DOW = ['ح','ن','ث','ر','خ','ج','س'];   // أحد … سبت
 
-  function buildCalendar() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth();
-    const today = now.getDate();
+  const TODAY = new Date();
+  const calView = { y: TODAY.getFullYear(), m: TODAY.getMonth() };
+
+  function renderCal(y, m) {
+    const today = new Date();
+    const isThisMonth = y === today.getFullYear() && m === today.getMonth();
     const firstDow = new Date(y, m, 1).getDay();     // 0 = الأحد
     const days = new Date(y, m + 1, 0).getDate();
-    const marks = [8, 17, 24];
+    const marks = isThisMonth ? [8, 17, 24] : [];
 
     const monthEl = $('#cal-month');
     if (monthEl) monthEl.textContent = `${AR_MONTHS[m]} ${y}`;
@@ -570,16 +999,18 @@ body{
     const gridEl = $('#cal-days');
     if (!gridEl) return;
     let cells = '';
-    for (let i = 0; i < firstDow; i++) cells += '<span></span>';
+    for (let i = 0; i < firstDow; i++) cells += '<span class="is-other"></span>';
     for (let d = 1; d <= days; d++) {
       const cls = [
-        d === today ? 'is-today' : '',
-        marks.includes(d) && d !== today ? 'has-dot' : '',
+        isThisMonth && d === today.getDate() ? 'is-today' : '',
+        marks.includes(d) ? 'has-dot' : '',
       ].filter(Boolean).join(' ');
       cells += `<span class="${cls}">${d}</span>`;
     }
     gridEl.innerHTML = cells;
   }
+
+  function buildCalendar() { renderCal(calView.y, calView.m); }
 
   /* --------------------------- poster fit ---------------------------
      Scales the three headline lines so the widest one fills the stage
@@ -599,7 +1030,7 @@ body{
 
     // ink height of the tallest line at 100px, so the lines sit close but never collide
     const ctx = document.createElement('canvas').getContext('2d');
-    ctx.font = '400 100px Ruqaa, serif';
+    ctx.font = '400 100px "Aref Ruqaa", serif';
     let ink = 0;
     words.forEach(w => {
       const m = ctx.measureText(w.textContent.trim());
@@ -829,9 +1260,163 @@ body{
     ], { duration: 8000, delay: T.float + 600, iterations: Infinity, easing: 'ease-in-out' });
   }
 
+  /* ===================================================================
+     UI — every control on the page does something real.
+     =================================================================== */
+  function initUI() {
+    const bar = $('.topbar');
+    const barH = () => (bar ? bar.getBoundingClientRect().height : 0);
+
+    function goTo(el, smooth = true) {
+      if (!el) return;
+      const y = el.id === 'stage'
+        ? 0
+        : Math.max(0, el.getBoundingClientRect().top + scrollY - barH() - 10);
+      scrollTo({ top: y, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    }
+
+    /* ------------------------- nav + CTA -------------------------- */
+    const navPills = $$('.nav-pill');
+    const sectOf = id => (id === 'stage' ? 'stage' : id);
+
+    function setActive(sect) {
+      navPills.forEach(p => {
+        const on = p.dataset.sect === sect;
+        p.classList.toggle('is-active', on);
+        if (on) p.setAttribute('aria-current', 'page');
+        else p.removeAttribute('aria-current');
+      });
+    }
+
+    $$('[data-go]').forEach(el => {
+      el.addEventListener('click', e => {
+        const sel = el.dataset.go;
+        const target = sel === '#stage' ? $('#stage') : $(sel);
+        if (!target) return;
+        e.preventDefault();
+        if (el.dataset.close) closeReel();
+        goTo(target);
+        if (sel !== '#stage') history.replaceState(null, '', sel);
+        else history.replaceState(null, '', location.pathname + location.search);
+        const sect = sel.replace('#', '');
+        if (navPills.some(p => p.dataset.sect === sect)) setActive(sect);
+      });
+    });
+
+    /* which section is on screen → which pill is lit */
+    const watched = [$('#stage'), $('#works'), $('#about'), $('#contact')].filter(Boolean);
+    if ('IntersectionObserver' in window && watched.length) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) setActive(sectOf(en.target.id));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      watched.forEach(s => io.observe(s));
+    }
+
+    /* the bar goes glassy once the page moves */
+    const onScroll = () => { if (bar) bar.classList.toggle('is-stuck', scrollY > 6); };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ----------------------- calendar arrows ---------------------- */
+    const step = d => {
+      let m = calView.m + d, y = calView.y;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      calView.m = m; calView.y = y;
+      renderCal(y, m);
+    };
+    const prev = $('#cal-prev'), next = $('#cal-next');
+    if (prev) prev.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
+
+    /* --------------------- service chips → craft ------------------- */
+    const chips = $$('.svc');
+    const craftItems = $$('.craft-item');
+    /* the strip is tappable too, so the same choice works on a phone */
+    craftItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const key = item.dataset.craft;
+        craftItems.forEach(it => it.classList.toggle('is-open', it === item));
+        chips.forEach(c => c.classList.toggle('is-on', c.dataset.craft === key));
+      });
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); }
+      });
+    });
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.craft;
+        chips.forEach(c => c.classList.toggle('is-on', c === chip));
+        craftItems.forEach(it => it.classList.toggle('is-open', it.dataset.craft === key));
+        goTo($('#craft') || $('#works'));
+      });
+    });
+
+    /* ---------------------- availability popover ------------------ */
+    const availBtn = $('#avail-btn'), availPop = $('#avail-pop');
+    function closeAvail() {
+      if (!availPop || availPop.hidden) return;
+      availPop.hidden = true;
+      availBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (availBtn && availPop) {
+      availBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = availPop.hidden;
+        availPop.hidden = !open;
+        availBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', e => {
+        if (!availPop.hidden && !availPop.contains(e.target) && e.target !== availBtn) closeAvail();
+      });
+    }
+
+    /* ------------------------- reel modal ------------------------- */
+    const reelBtn = $('#reel-btn');
+    const modal = $('#reel-modal');
+    const frame = $('#reel-frame');
+    let lastFocus = null;
+
+    function openReel() {
+      if (!modal) return;
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      const x = $('.modal-x', modal);
+      if (x) x.focus({ preventScroll: true });
+    }
+
+    function closeReel() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+
+    if (reelBtn) reelBtn.addEventListener('click', openReel);
+    if (modal) {
+      $$('[data-close]', modal).forEach(el => el.addEventListener('click', closeReel));
+    }
+
+    /* Esc closes whatever is open */
+    addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      closeAvail();
+      closeReel();
+    });
+
+    /* expose for verification */
+    window.__ui = { goTo, openReel, closeReel, step, setActive };
+  }
+
   /* ----------------------------- boot ------------------------------- */
   function boot() {
     buildCalendar();
+    initUI();
     fitPoster();
     build();
 
